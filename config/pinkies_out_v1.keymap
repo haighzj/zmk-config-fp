@@ -37,14 +37,14 @@
         hm: homerow_mods {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping-term-ms = <200>;
+            tapping-term-ms = <250>;
             flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
         };
         hs: homerow_shift {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping-term-ms = <175>;
+            tapping-term-ms = <200>;
             flavor = "balanced";
             bindings = <&kp>, <&kp>;
         };
@@ -60,10 +60,10 @@
 
         default_layer {
             bindings = <
-    &kp ESC    &kp N1      &kp N2      &kp N3      &kp N4        &kp N5       &kp LPAR             &kp RPAR        &kp N6         &kp N7        &kp N8        &kp N9      &kp N0         &kp BSPC
+    &kp ESC    &kp N1      &kp N2      &kp N3      &kp N4        &kp N5       &kp GRAVE            &kp RPAR        &kp N6         &kp N7        &kp N8        &kp N9      &kp N0         &kp EQUAL
     &kp TAB    &kp Q       &kp W       &kp E       &kp R         &kp T        &kp LBRC             &kp RBRC        &kp Y          &kp U         &kp I         &kp O       &kp P          &kp BSLH
     &kp LSHFT  &hm LCTL A  &kp S       &hm LALT D  &hs LSHIFT F  &kp G        &kp LBKT             &kp RBKT        &kp H          &hs RSHIFT J  &hm RALT K    &kp L       &hm RCTL SEMI  &kp SQT
-    &kp LCTL   &kp Z       &kp X       &kp C       &kp V         &kp B        &kp MINUS            &kp UNDERSCORE  &kp N          &kp M         &kp COMMA     &kp DOT     &kp FSLH       &lt WINNAV RET
+    &kp LCTL   &kp Z       &kp X       &kp C       &kp V         &kp B        &mt LCTL MINUS       &kp UNDERSCORE  &kp N          &kp M         &kp COMMA     &kp DOT     &kp FSLH       &lt WINNAV RET
                            &kp LALT    &kp LGUI    &kp DEL       &lt SYM RET  &lt FUNC TAB         &lt MEDIA BSPC  &lt NAV SPACE  &caps_word    &kp RGUI      &kp RCTL
             >;
         };
