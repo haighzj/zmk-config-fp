@@ -50,10 +50,10 @@
         };
         qt: quick_tap {
             compatible = "zmk,behavior-hold-tap";
-            #binding-cells= <2>;
+            #binding-cells = <2>;
             tapping-term-ms = <150>;
             flavor = "balanced";
-            bindings = <&kp, &kp>;
+            bindings = <&kp>, <&kp>;
         };
         lt: layer_tap {
             // Adjust the value below (in milliseconds) to make it faster or slower
