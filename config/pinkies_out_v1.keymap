@@ -37,16 +37,23 @@
         hm: homerow_mods {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping-term-ms = <250>;
+            tapping-term-ms = <300>;
             flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
         };
         hs: homerow_shift {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping-term-ms = <200>;
+            tapping-term-ms = <250>;
             flavor = "balanced";
             bindings = <&kp>, <&kp>;
+        };
+        qt: quick_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells= <2>;
+            tapping-term-ms = <150>;
+            flavor = "balanced";
+            bindings = <&kp, &kp>;
         };
         lt: layer_tap {
             // Adjust the value below (in milliseconds) to make it faster or slower
@@ -60,11 +67,11 @@
 
         default_layer {
             bindings = <
-    &kp ESC    &kp N1      &kp N2      &kp N3      &kp N4        &kp N5       &kp GRAVE            &kp RPAR        &kp N6         &kp N7        &kp N8        &kp N9      &kp N0         &kp EQUAL
-    &kp TAB    &kp Q       &kp W       &kp E       &kp R         &kp T        &kp LBRC             &kp RBRC        &kp Y          &kp U         &kp I         &kp O       &kp P          &kp BSLH
-    &kp LSHFT  &hm LCTL A  &kp S       &hm LALT D  &hs LSHIFT F  &kp G        &kp LBKT             &kp RBKT        &kp H          &hs RSHIFT J  &hm RALT K    &kp L       &hm RCTL SEMI  &kp SQT
-    &kp LCTL   &kp Z       &kp X       &kp C       &kp V         &kp B        &mt LCTL MINUS       &kp UNDERSCORE  &kp N          &kp M         &kp COMMA     &kp DOT     &kp FSLH       &lt WINNAV RET
-                           &kp LALT    &kp LGUI    &kp DEL       &lt SYM RET  &lt FUNC TAB         &lt MEDIA BSPC  &lt NAV SPACE  &caps_word    &kp RGUI      &kp RCTL
+    &kp ESC    &kp N1      &kp N2      &kp N3      &kp N4        &kp N5       &kp GRAVE            &kp DEL              &kp N6         &kp N7        &kp N8        &kp N9      &kp N0         &kp EQUAL
+    &kp TAB    &kp Q       &kp W       &kp E       &kp R         &kp T        &kp LBRC             &kp RBRC              &kp Y          &kp U         &kp I         &kp O       &kp P          &kp BSLH
+    &kp LSHFT  &hm LCTL A  &kp S       &hm LALT D  &hs LSHIFT F  &kp G        &kp LBKT             &kp RBKT              &kp H          &hs RSHIFT J  &hm RALT K    &kp L       &hm RCTL SEMI  &kp SQT
+    &kp LCTL   &kp Z       &kp X       &kp C       &kp V         &kp B        &lt SYM MINUS        &lt MEDIA UNDERSCORE  &kp N          &kp M         &kp COMMA     &kp DOT     &kp FSLH       &lt WINNAV RET
+                           &kp LALT    &kp LGUI    &kp DEL       &lt FUNC RET &qt LCTL TAB         &kp BSPC              &lt NAV SPACE  &caps_word    &kp LG(L)      &kp RGUI
             >;
         };
 
@@ -90,18 +97,18 @@
 
         func_layer {
             bindings = <
-    &trans     &trans       &trans        &trans       &trans        &trans        &trans             &trans     &trans           &trans       &trans        &trans      &trans      &trans
-    &trans     &bootloader  &kp LS(PG_UP) &kp LS(UP)   &kp LS(PG_DN) &trans        &trans             &trans     &kp C_PLAY_PAUSE &kp F7       &kp F8        &kp F9      &kp F10     &trans
-    &trans     &kp LS(HOME) &kp LS(LEFT)  &kp LS(DOWN) &kp LS(RIGHT) &kp LS(END)   &trans             &trans     &kp K_VOL_UP     &kp F4       &kp F5        &kp F6      &kp F11     &trans
-    &trans     &trans       &trans        &trans       &trans        &kp C_MUTE    &trans             &trans     &kp K_VOL_DN     &kp F1       &kp F2        &kp F3      &kp F12     &trans
-                            &trans        &trans       &trans        &trans        &trans             &trans     &trans           &kp SPACE    &trans        &trans
+    &trans     &kp F1       &kp F2        &kp F3       &kp F4        &kp F5        &kp F6             &kp F7     &kp F8           &kp F9       &kp F10       &kp F11     &kp F12     &trans
+    &trans     &trans       &kp LS(PG_UP) &kp LS(UP)   &kp LS(PG_DN) &trans        &trans             &trans     &kp C_PLAY_PAUSE &kp N7       &kp N8        &kp N9      &trans      &trans
+    &trans     &kp LS(HOME) &kp LS(LEFT)  &kp LS(DOWN) &kp LS(RIGHT) &kp LS(END)   &trans             &trans     &kp K_VOL_UP     &kp N4       &kp N5        &kp N6      &trans      &trans
+    &trans     &trans       &kp LC(X)     &kp LC(C)    &kp LC(V)     &kp C_MUTE    &trans             &trans     &kp K_VOL_DN     &kp N1       &kp N2        &kp N3      &trans      &trans
+                            &trans        &trans       &trans        &trans        &trans             &trans     &trans           &kp SPACE    &kp N0        &trans
             >;
         };
 
         media_layer {
             bindings = <
     &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1   &bt BT_SEL 2 &bt BT_SEL 3  &trans        &trans             &trans     &trans             &trans            &trans             &trans         &trans          &trans
-    &trans     &trans       &trans         &trans       &trans        &trans        &trans             &trans     &trans             &bt BT_PRV        &bt BT_NXT         &trans         &trans          &trans
+    &trans     &bootloader  &trans         &trans       &trans        &trans        &trans             &trans     &trans             &bt BT_PRV        &bt BT_NXT         &trans         &trans          &trans
     &trans     &trans       &trans         &trans       &trans        &trans        &trans             &trans     &bt BT_CLR         &bt BT_SEL 0      &bt BT_SEL 1       &bt BT_SEL 2   &bt BT_SEL 3    &trans
     &trans     &trans       &trans         &trans       &trans        &trans        &trans             &trans     &ext_power EP_TOG  &ext_power EP_ON  &ext_power EP_OFF  &out OUT_USB   &out OUT_BLE    &trans
                             &trans         &trans       &trans        &trans        &trans             &trans     &trans             &trans            &trans             &trans
